@@ -39,7 +39,38 @@ activities = {
         "max_participants": 30,
         "participants": ["john@mergington.edu", "olivia@mergington.edu"]
     }
-}
+,
+
+    "basketball": {
+        "description": "Competitive basketball",
+        "max_participants": 20,
+        "participants": []
+    },
+    "volleyball": {
+        "description": "School volleyball team",
+        "max_participants": 16,
+        "participants": []
+    },
+    "choir": {
+        "description": "Vocal performance and choir practice",
+        "max_participants": 30,
+        "participants": []
+    },
+    "drama_club": {
+        "description": "Theater and drama activities",
+        "max_participants": 25,
+        "participants": []
+    },
+    "chess_club": {
+        "description": "Strategy and chess tournaments",
+        "max_participants": 20,
+        "participants": []
+    },
+    "math_club": {
+        "description": "Mathematics problem solving and competitions",
+        "max_participants": 20,
+        "participants": []
+    }}
 
 
 @app.get("/")
@@ -62,6 +93,10 @@ def signup_for_activity(activity_name: str, email: str):
     # Get the specific activity
     activity = activities[activity_name]
 
+    # Validate student is not already signed up
+    if email in activity["participants"]:
+        raise HTTPException(status_code=400, detail="Student already signed up")
+    
     # Add student
     activity["participants"].append(email)
     return {"message": f"Signed up {email} for {activity_name}"}
